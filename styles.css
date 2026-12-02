@@ -1,0 +1,105 @@
+/* GotToGoTo Raleigh - Editorial Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  --raleigh-navy: #132A3E;
+  --raleigh-forest: #234E3C;
+  --raleigh-ochre: #B96D24;
+  --bg-paper: #FAF8F5;
+  --text-dark: #1F2937;
+  --text-muted: #57606A;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--bg-paper);
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+}
+
+.heading-font {
+  font-family: 'Lora', Georgia, serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1EFEA;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD2D9;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9AA5B1;
+}
+
+/* Leaflet Map Container */
+#raleighMap {
+  height: 480px !important;
+  min-height: 480px !important;
+  width: 100% !important;
+  display: block;
+  position: relative;
+  z-index: 10;
+  background-color: #E7E5E0;
+  border-radius: 0.75rem;
+}
+
+/* Clean Lettered Map Pins */
+.custom-map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(19, 42, 62, 0.35);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.custom-map-marker:hover {
+  transform: scale(1.2);
+  z-index: 1000 !important;
+}
+
+/* Subtle Card Hover */
+.card-hover-effect {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgba(19, 42, 62, 0.14);
+}
+
+/* Print Styles for Trip Itinerary */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printableItinerary, #printableItinerary * {
+    visibility: visible;
+  }
+  #printableItinerary {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 24px;
+    background: white !important;
+    border: 2px solid #132A3E !important;
+  }
+}
