@@ -1,105 +1,343 @@
-/* GotToGoTo Raleigh - Editorial Stylesheet */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,600&display=swap');
+/* ==========================================================
+   SIMPLE STYLESHEET FOR EXPLORE RALEIGH
+   Designed with C.R.A.P. Design Principles:
+   - Contrast: Dark navy text & buttons on warm light cream
+   - Repetition: Same card style, spacing, and colors everywhere
+   - Alignment: Everything lines up inside a centered .container
+   - Proximity: Related items sit close together in cards
+   ========================================================== */
 
+/* Color Variables (Easy to change in one place!) */
 :root {
-  --raleigh-navy: #132A3E;
-  --raleigh-forest: #234E3C;
-  --raleigh-ochre: #B96D24;
-  --bg-paper: #FAF8F5;
-  --text-dark: #1F2937;
-  --text-muted: #57606A;
+  --navy: #132a3e;
+  --green: #234e3c;
+  --gold: #d97706;
+  --cream: #faf8f5;
+  --white: #ffffff;
+  --gray-bg: #f1efe9;
+  --text: #1f2937;
+  --muted: #52525b;
+  --border: #ddd6cc;
 }
 
-body {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--text-dark);
-  background-color: var(--bg-paper);
-  scroll-behavior: smooth;
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-.heading-font {
-  font-family: 'Lora', Georgia, serif;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #F1EFEA;
-}
-::-webkit-scrollbar-thumb {
-  background: #CBD2D9;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #9AA5B1;
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
 }
 
-/* Leaflet Map Container */
-#raleighMap {
-  height: 480px !important;
-  min-height: 480px !important;
-  width: 100% !important;
-  display: block;
-  position: relative;
+/* Centers all content on the page */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 1. Top Navigation Bar */
+.top-bar {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
   z-index: 10;
-  background-color: #E7E5E0;
-  border-radius: 0.75rem;
 }
 
-/* Clean Lettered Map Pins */
-.custom-map-marker {
+.nav-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  gap: 16px;
+}
+
+.logo {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  color: #FFFFFF;
-  border: 2.5px solid #FFFFFF;
-  box-shadow: 0 3px 10px rgba(19, 42, 62, 0.35);
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 700;
-  font-size: 13px;
-  transition: transform 0.2s ease;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 1.15rem;
+  color: var(--navy);
+}
+
+.logo-badge {
+  background-color: var(--navy);
+  color: #fde68a;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
+  font-size: 0.92rem;
+}
+
+nav a:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.nav-button {
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+.nav-button:hover {
+  color: var(--white);
+  background-color: var(--green);
+  text-decoration: none;
+}
+
+/* 2. Hero Welcome Section */
+.hero {
+  background-color: var(--navy);
+ background-image: url("https://unsplash.com/photos/a-view-of-a-city-from-a-train-track-qa5ouCk-Xoo");
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  padding: 100px 0;
+}
+
+.eyebrow {
+  color: #fde68a;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: 2.3rem;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.hero-text {
+  max-width: 650px;
+  font-size: 1.05rem;
+  color: #e5e7eb;
+  margin-bottom: 24px;
+}
+
+/* Reusable Buttons */
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  margin-right: 10px;
+  margin-bottom: 8px;
+}
+
+.btn-primary {
+  background-color: var(--gold);
+  color: var(--white);
+}
+
+.btn-secondary {
+  background-color: var(--white);
+  color: var(--navy);
+}
+
+/* 3. Page Sections & Grids */
+.section {
+  padding: 52px 0;
+}
+
+.alt-bg {
+  background-color: var(--gray-bg);
+}
+
+h2 {
+  font-size: 1.75rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.section-intro {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+/* Cards */
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.card h3 {
+  color: var(--navy);
+  margin-bottom: 8px;
+  font-size: 1.12rem;
+}
+
+.card ul {
+  padding-left: 18px;
+}
+
+.card li {
+  margin-bottom: 8px;
+}
+
+.tag {
+  display: inline-block;
+  background-color: #e6f0ec;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: bold;
+  padding: 3px 9px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.meta {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: bold;
+}
+
+/* 4. Filter & Season Buttons */
+.button-row {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn,
+.season-btn {
+  padding: 8px 15px;
+  border: 1px solid var(--navy);
+  background-color: var(--white);
+  color: var(--navy);
+  border-radius: 6px;
+  font-weight: bold;
   cursor: pointer;
 }
 
-.custom-map-marker:hover {
-  transform: scale(1.2);
-  z-index: 1000 !important;
+.filter-btn.active,
+.season-btn.active {
+  background-color: var(--navy);
+  color: var(--white);
 }
 
-/* Subtle Card Hover */
-.card-hover-effect {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Highlight Box for Events & Trip Planner */
+.highlight-box {
+  background-color: var(--white);
+  border-left: 5px solid var(--green);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
 }
 
-.card-hover-effect:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px -10px rgba(19, 42, 62, 0.14);
+.highlight-box h3 {
+  color: var(--navy);
+  margin-bottom: 8px;
 }
 
-/* Print Styles for Trip Itinerary */
-@media print {
-  body * {
-    visibility: hidden;
+.highlight-box p {
+  margin-bottom: 8px;
+}
+
+/* Trip Planner Controls */
+.planner-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.planner-controls select {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--white);
+}
+
+/* Used by JavaScript to hide filtered cards */
+.hidden {
+  display: none;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--navy);
+  color: #e5e7eb;
+  padding: 36px 0;
+  font-size: 0.92rem;
+}
+
+.site-footer h3 {
+  color: #fde68a;
+  margin-bottom: 8px;
+}
+
+.copyright {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+/* Mobile Responsive Rule: Stack grids on smaller screens */
+@media (max-width: 768px) {
+  .nav-layout {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  #printableItinerary, #printableItinerary * {
-    visibility: visible;
+
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
   }
-  #printableItinerary {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    margin: 0;
-    padding: 24px;
-    background: white !important;
-    border: 2px solid #132A3E !important;
+
+  .hero h1 {
+    font-size: 1.8rem;
   }
 }

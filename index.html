@@ -1,628 +1,219 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gotta Go To Raleigh | A Local Guide to North Carolina's Capital</title>
-  <meta name="description" content="Explore attractions, seasonal events, local restaurants, hotels, and accessible day trips in Raleigh, North Carolina.">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Leaflet CSS & JS for Interactive Map -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-
-  <!-- Custom Stylesheet -->
+  <title>Gotta Go To Raleigh | City of Oaks Visitors Guide</title>
+  <!-- Link to our own simple CSS file -->
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-[#FAF8F5] text-stone-800 antialiased selection:bg-amber-200 selection:text-stone-950">
+<body>
 
-  <!-- ========================================== -->
-  <!-- 1. TOP NAVIGATION BAR                      -->
-  <!-- ========================================== -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        
-        <!-- Brand Logo & Title -->
-        <a href="#" class="flex items-center gap-3 group">
-          <div class="w-9 h-9 rounded-lg bg-[#132A3E] text-amber-300 flex items-center justify-center font-bold text-sm tracking-tight border border-stone-300">
-            NC
-          </div>
-          <div>
-            <div class="heading-font font-bold text-lg text-stone-900 tracking-tight">
-              Gotta Go To Raleigh
-            </div>
-            <p class="text-[11px] text-stone-500">City of Oaks &bull; North Carolina</p>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-stone-700">
-          <a href="#aboutSection" class="px-3 py-2 rounded-lg hover:text-[#132A3E] hover:bg-stone-100 transition">About Raleigh</a>
-          <a href="#attractionsSection" class="px-3 py-2 rounded-lg hover:text-[#132A3E] hover:bg-stone-100 transition">Attractions</a>
-          <a href="#seasonalSection" class="px-3 py-2 rounded-lg hover:text-[#132A3E] hover:bg-stone-100 transition">Seasonal Events</a>
-          <a href="#diningSection" class="px-3 py-2 rounded-lg hover:text-[#132A3E] hover:bg-stone-100 transition">Eat &amp; Drink</a>
-          <a href="#hotelsSection" class="px-3 py-2 rounded-lg hover:text-[#132A3E] hover:bg-stone-100 transition">Where to Stay</a>
-          <a href="#mapSection" class="px-3 py-2 rounded-lg hover:text-[#132A3E] hover:bg-stone-100 transition">Map</a>
-          <a href="#plannerSection" class="ml-2 px-4 py-2 rounded-lg bg-[#132A3E] text-white hover:bg-[#1E3F5C] transition">
-            Plan a Trip
-          </a>
-        </nav>
-
-        <!-- Mobile Menu Toggle Button -->
-        <div class="lg:hidden">
-          <button id="mobileMenuToggle" aria-label="Toggle Menu" class="p-2 rounded-lg text-stone-600 hover:text-stone-900 hover:bg-stone-100 focus:outline-none">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
+  <!-- 1. TOP HEADER & NAVIGATION BAR -->
+  <header class="top-bar">
+    <div class="container nav-layout">
+      <div class="logo">
+        <span class="logo-badge">NC</span>
+        <span>Gotta Go To Raleigh</span>
       </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileNav" class="hidden lg:hidden border-t border-stone-200 bg-white px-4 pt-2 pb-4 space-y-1 text-sm font-medium text-stone-700 shadow-lg">
-      <a href="#aboutSection" class="block px-3 py-2 rounded-lg hover:bg-stone-100">About Raleigh (City of Oaks)</a>
-      <a href="#attractionsSection" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Attractions &amp; Things to Do</a>
-      <a href="#seasonalSection" class="block px-3 py-2 rounded-lg hover:bg-stone-100">52-Week Seasonal Events</a>
-      <a href="#diningSection" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Places to Eat &amp; Drink</a>
-      <a href="#hotelsSection" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Where to Stay</a>
-      <a href="#mapSection" class="block px-3 py-2 rounded-lg hover:bg-stone-100">Interactive Map</a>
-      <a href="#plannerSection" class="block px-3 py-2 rounded-lg bg-[#132A3E] text-white font-semibold">Build a Custom Day Trip</a>
+      <nav aria-label="Main Navigation">
+        <a href="#about">About</a>
+        <a href="#places">Places</a>
+        <a href="#events">Events</a>
+        <a href="#eat-stay">Eat &amp; Stay</a>
+        <a href="#planner" class="nav-button">Trip Planner</a>
+      </nav>
     </div>
   </header>
 
   <main>
-    <!-- ========================================== -->
-    <!-- 2. EDITORIAL HERO SECTION                  -->
-    <!-- ========================================== -->
-    <section class="bg-[#FAF8F5] border-b border-stone-200 py-12 md:py-18">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
-          <div class="lg:col-span-6 space-y-5">
-            <div class="text-xs font-bold uppercase tracking-widest text-[#234E3C]">
-              Raleigh, North Carolina &mdash; Est. 1792
-            </div>
+    <!-- 2. HERO WELCOME SECTION -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Raleigh, North Carolina &bull; Visitors Bureau</p>
+        <h1>Welcome to Raleigh, the City of Oaks!</h1>
+        <p class="hero-text">
+          Visiting Raleigh for the first time? Discover free state museums,
+          164 acres of outdoor art trails, whole-hog barbecue, and fun festivals
+          all year long.
+        </p>
+        <a href="#places" class="btn-primary">Explore Top Places</a>
+        <a href="#planner" class="btn-secondary">Build a 1-Day Plan</a>
+      </div>
+    </section>
 
-            <h1 class="heading-font font-bold text-4xl sm:text-5xl lg:text-6xl text-[#132A3E] tracking-tight leading-[1.12]">
-              Discover the City of Oaks.
-            </h1>
-
-            <p class="text-stone-600 text-base sm:text-lg leading-relaxed max-w-xl">
-              From free state museums and 164 acres of outdoor art trails to whole-hog pit barbecue and year-round neighborhood festivals, here is everything you need to explore Raleigh.
-            </p>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#plannerSection" class="px-5 py-3 rounded-lg bg-[#132A3E] text-white font-semibold text-sm hover:bg-[#1E3F5C] transition">
-                Plan a 1-Day Trip
-              </a>
-              <a href="#attractionsSection" class="px-5 py-3 rounded-lg bg-white border border-stone-300 text-stone-800 font-semibold text-sm hover:bg-stone-100 transition">
-                Browse Attractions
-              </a>
-              <a href="#aboutSection" class="px-3 py-3 text-sm font-semibold text-[#234E3C] hover:underline">
-                Why "City of Oaks"? &rarr;
-              </a>
-            </div>
-
-            <!-- Clean Editorial Metrics Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-6 mt-4 border-t border-stone-200">
-              <div>
-                <div class="heading-font text-2xl font-bold text-[#132A3E]">3</div>
-                <div class="text-xs text-stone-500 mt-0.5">Free State Museums</div>
-              </div>
-              <div>
-                <div class="heading-font text-2xl font-bold text-[#132A3E]">164 ac</div>
-                <div class="text-xs text-stone-500 mt-0.5">NCMA Art Park</div>
-              </div>
-              <div>
-                <div class="heading-font text-2xl font-bold text-[#132A3E]">115+ mi</div>
-                <div class="text-xs text-stone-500 mt-0.5">Greenway Trails</div>
-              </div>
-              <div>
-                <div class="heading-font text-2xl font-bold text-[#132A3E]">52 wks</div>
-                <div class="text-xs text-stone-500 mt-0.5">Seasonal Events</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Framed Editorial Photography -->
-          <div class="lg:col-span-6">
-            <div class="relative rounded-xl overflow-hidden border border-stone-200 shadow-md bg-white p-2">
-              <img 
-                src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=80" 
-                alt="Downtown city skyline and walkable tree-lined streets" 
-                class="w-full h-[340px] sm:h-[400px] object-cover rounded-lg"
-              />
-              <div class="pt-3 pb-1 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
-                <span><strong>Featured Districts:</strong> Downtown Capitol Square, Warehouse District &amp; Historic Oakwood</span>
-                <a href="#mapSection" class="font-semibold text-[#132A3E] hover:underline">View Map &rarr;</a>
-              </div>
-            </div>
-          </div>
-
+    <!-- 3. ABOUT RALEIGH (QUICK FACTS) -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2>Why Visit Raleigh?</h2>
+        <p class="section-intro">
+          Raleigh is North Carolina's capital city. It is famous for oak-lined
+          streets, free family museums, and friendly neighborhoods.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>3 Free State Museums</h3>
+            <p>Explore dinosaurs, NC history, and world art downtown for free.</p>
+          </article>
+          <article class="card">
+            <h3>115+ Miles of Greenways</h3>
+            <p>Walk, bike, or picnic along shaded trails and lakeside parks.</p>
+          </article>
+          <article class="card">
+            <h3>Year-Round Festivals</h3>
+            <p>From spring food fests to the NC State Fair and Acorn Drop.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 2B. ABOUT RALEIGH (CITY OF OAKS & HISTORY) -->
-    <!-- ========================================== -->
-    <section id="aboutSection" class="py-16 bg-white border-b border-stone-200 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 4. TOP ATTRACTIONS WITH SIMPLE FILTER BUTTONS -->
+    <section id="places" class="section alt-bg">
+      <div class="container">
+        <h2>Top Places to Explore</h2>
+        <p class="section-intro">Click a button to filter places by category:</p>
 
-        <div class="max-w-3xl mb-8">
-          <p class="text-xs font-bold uppercase tracking-widest text-[#234E3C]">About Our Capital City</p>
-          <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[#132A3E] mt-1">
-            About Raleigh: The City of Oaks
-          </h2>
-          <p class="text-sm sm:text-base text-stone-600 mt-2">
-            Learn how North Carolina's capital earned its oak tree nickname, how it was planned in 1792, and what makes it thrive today.
-          </p>
+        <!-- Filter buttons call filterPlaces() in script.js -->
+        <div class="button-row">
+          <button class="filter-btn active" onclick="filterPlaces('all', this)">All Places</button>
+          <button class="filter-btn" onclick="filterPlaces('museums', this)">Museums</button>
+          <button class="filter-btn" onclick="filterPlaces('parks', this)">Parks &amp; Art</button>
+          <button class="filter-btn" onclick="filterPlaces('sports', this)">Sports &amp; Fun</button>
         </div>
 
-        <!-- About Topic Tabs -->
-        <div class="flex flex-wrap gap-2 mb-6 border-b border-stone-200 pb-4">
-          <button class="about-tab-btn px-4 py-2 text-xs font-bold rounded-lg bg-[#132A3E] text-white transition" data-about="oaks">
-            Why "City of Oaks"?
-          </button>
-          <button class="about-tab-btn px-4 py-2 text-xs font-bold rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200 transition" data-about="history">
-            Founding &amp; History (1792)
-          </button>
-          <button class="about-tab-btn px-4 py-2 text-xs font-bold rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200 transition" data-about="education">
-            Education &amp; Research Triangle
-          </button>
-          <button class="about-tab-btn px-4 py-2 text-xs font-bold rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200 transition" data-about="facts">
-            Geography &amp; Fast Facts
-          </button>
-        </div>
+        <div class="grid-3">
+          <article class="card place-card" data-category="museums">
+            <span class="tag">Free Museum</span>
+            <h3>NC Museum of Natural Sciences</h3>
+            <p>See real dinosaur skeletons, live animals, and the giant globe theater.</p>
+            <p class="meta">11 W Jones St &bull; Free Admission</p>
+          </article>
 
-        <!-- Dynamic Tab Content Container -->
-        <div id="aboutTabContent">
-          <!-- Populated by app.js -->
-        </div>
+          <article class="card place-card" data-category="parks">
+            <span class="tag">Park &amp; Art</span>
+            <h3>NC Museum of Art Park</h3>
+            <p>Enjoy indoor galleries plus 164 acres of outdoor sculptures and trails.</p>
+            <p class="meta">2110 Blue Ridge Rd &bull; Free Access</p>
+          </article>
 
+          <article class="card place-card" data-category="museums">
+            <span class="tag">Family Favorite</span>
+            <h3>Marbles Kids Museum</h3>
+            <p>Hands-on kid-sized city, water play exhibits, and an IMAX theater.</p>
+            <p class="meta">201 E Hargett St &bull; Tickets $9</p>
+          </article>
+
+          <article class="card place-card" data-category="parks">
+            <span class="tag">Historic Park</span>
+            <h3>Pullen Park</h3>
+            <p>Ride a historic carousel, miniature train, and pedal boats on the lake.</p>
+            <p class="meta">520 Ashe Ave &bull; Free Park Entry</p>
+          </article>
+
+          <article class="card place-card" data-category="sports">
+            <span class="tag">NHL Hockey</span>
+            <h3>Lenovo Center (Hurricanes)</h3>
+            <p>Watch exciting NHL Carolina Hurricanes hockey and big concert tours.</p>
+            <p class="meta">1400 Edwards Mill Rd &bull; Tickets Vary</p>
+          </article>
+
+          <article class="card place-card" data-category="sports">
+            <span class="tag">Monthly Art</span>
+            <h3>First Friday Art Walk</h3>
+            <p>Downtown galleries open late on the first Friday of every month.</p>
+            <p class="meta">Downtown Raleigh &bull; Free Event</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 3. ATTRACTIONS & THINGS TO DO              -->
-    <!-- ========================================== -->
-    <section id="attractionsSection" class="py-16 bg-[#FAF8F5] border-b border-stone-200 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="max-w-3xl mb-8">
-          <p class="text-xs font-bold uppercase tracking-widest text-[#B96D24]">Things to Do</p>
-          <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[#132A3E] mt-1">
-            Attractions in &amp; Around Raleigh
-          </h2>
-          <p class="text-sm sm:text-base text-stone-600 mt-2">
-            Explore free state museums, performing arts, outdoor concert amphitheaters, pro sports, and annual traditions.
-          </p>
+    <!-- 5. SEASONAL EVENTS TABS -->
+    <section id="events" class="section">
+      <div class="container">
+        <h2>Seasonal Events Calendar</h2>
+        <p class="section-intro">Pick a season to see what happens in Raleigh:</p>
+
+        <div class="button-row">
+          <button class="season-btn active" onclick="showSeason('spring', this)">Spring</button>
+          <button class="season-btn" onclick="showSeason('summer', this)">Summer</button>
+          <button class="season-btn" onclick="showSeason('fall', this)">Fall</button>
+          <button class="season-btn" onclick="showSeason('winter', this)">Winter</button>
         </div>
 
-        <!-- Filter Buttons & Search Bar -->
-        <div class="bg-white p-4 rounded-xl border border-stone-200 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
-          <div class="relative w-full md:w-72">
-            <input 
-              type="text" 
-              id="attractionSearch" 
-              placeholder="Search museums, concerts, sports..."
-              class="w-full px-3.5 py-2 text-xs bg-[#FAF8F5] border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#132A3E] transition"
-            />
-          </div>
-
-          <!-- Category Filter Buttons -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button class="attraction-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#132A3E] text-white transition" data-category="all">
-              All Sights
-            </button>
-            <button class="attraction-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-category="museums">
-              Museums
-            </button>
-            <button class="attraction-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-category="arts">
-              Arts &amp; Culture
-            </button>
-            <button class="attraction-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-category="concerts">
-              Concerts &amp; Venues
-            </button>
-            <button class="attraction-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-category="sports">
-              Sports
-            </button>
-            <button class="attraction-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-category="events">
-              Annual Events
-            </button>
-          </div>
+        <!-- JavaScript fills this box when a season button is clicked -->
+        <div id="season-box" class="highlight-box">
+          <h3>Spring in Raleigh</h3>
+          <p><strong>Art in Bloom (Spring):</strong> Floral designers create flower art next to paintings at NCMA.</p>
+          <p><strong>NC 'Cuegrass Festival:</strong> Live bluegrass music and local barbecue in Downtown Raleigh.</p>
         </div>
-
-        <!-- Attractions Cards Grid -->
-        <div id="attractionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated by app.js -->
-        </div>
-
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 4. 52-WEEK SEASONAL EVENTS CALENDAR        -->
-    <!-- ========================================== -->
-    <section id="seasonalSection" class="py-16 bg-white border-b border-stone-200 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="max-w-3xl mb-8">
-          <p class="text-xs font-bold uppercase tracking-widest text-[#234E3C]">Year-Round Calendar</p>
-          <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[#132A3E] mt-1">
-            Seasonal Events: Week by Week
-          </h2>
-          <p class="text-sm sm:text-base text-stone-600 mt-2">
-            Festivals, outdoor concerts, cultural parades, and neighborhood traditions across all 52 weeks of the year.
-          </p>
+    <!-- 6. PLACES TO EAT & STAY -->
+    <section id="eat-stay" class="section alt-bg">
+      <div class="container">
+        <h2>Where to Eat &amp; Stay</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Local Food &amp; Dining</h3>
+            <ul>
+              <li><strong>Morgan Street Food Hall:</strong> Dozens of local food stalls under one roof (493 W Morgan St).</li>
+              <li><strong>The Pit Barbecue:</strong> Classic NC pit-cooked pulled pork and hushpuppies (328 W Davie St).</li>
+              <li><strong>Two Roosters Ice Cream:</strong> Homemade local ice cream near Pullen Park.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Welcoming Places to Stay</h3>
+            <ul>
+              <li><strong>The Longleaf Hotel:</strong> Retro boutique hotel right in Downtown Raleigh (300 N Dawson St).</li>
+              <li><strong>Raleigh Marriott City Center:</strong> Walkable to Fayetteville Street and museums (500 Fayetteville St).</li>
+              <li><strong>Historic Oakwood:</strong> Quiet Victorian neighborhood great for family rentals.</li>
+            </ul>
+          </article>
         </div>
-
-        <!-- Season Selector Tabs -->
-        <div class="flex flex-wrap gap-2 mb-6 border-b border-stone-200 pb-4">
-          <button class="season-tab-btn px-4 py-2 rounded-lg font-semibold text-xs bg-[#132A3E] text-white transition" data-season="spring">
-            Spring (Mar &ndash; May)
-          </button>
-          <button class="season-tab-btn px-4 py-2 rounded-lg font-semibold text-xs bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-season="summer">
-            Summer (Jun &ndash; Aug)
-          </button>
-          <button class="season-tab-btn px-4 py-2 rounded-lg font-semibold text-xs bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-season="fall">
-            Fall (Sep &ndash; Nov)
-          </button>
-          <button class="season-tab-btn px-4 py-2 rounded-lg font-semibold text-xs bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-season="holiday">
-            Holiday Season (Dec)
-          </button>
-          <button class="season-tab-btn px-4 py-2 rounded-lg font-semibold text-xs bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-season="winter">
-            Winter (Jan &ndash; Feb)
-          </button>
-        </div>
-
-        <!-- Season Header -->
-        <div class="mb-5">
-          <h3 id="seasonHeaderTitle" class="heading-font text-xl sm:text-2xl font-bold text-stone-900">
-            Spring in Raleigh (March &ndash; May)
-          </h3>
-          <p id="seasonTaglineText" class="text-xs sm:text-sm text-stone-600 mt-1">
-            Blooming museum gardens, outdoor barbecue, and vibrant street festivals.
-          </p>
-        </div>
-
-        <!-- Weeks List Grid -->
-        <div id="seasonWeeksDisplay" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <!-- Populated by app.js -->
-        </div>
-
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 5. PLACES TO EAT & DRINK                   -->
-    <!-- ========================================== -->
-    <section id="diningSection" class="py-16 bg-[#FAF8F5] border-b border-stone-200 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="max-w-3xl mb-8">
-          <p class="text-xs font-bold uppercase tracking-widest text-[#B96D24]">Local Culinary Guide</p>
-          <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[#132A3E] mt-1">
-            Places to Eat &amp; Drink
-          </h2>
-          <p class="text-sm sm:text-base text-stone-600 mt-2">
-            Historic food halls, whole-hog pit barbecue, handmade ice cream, and local coffee roasters.
-          </p>
+    <!-- 7. SIMPLE 1-DAY TRIP PLANNER -->
+    <section id="planner" class="section">
+      <div class="container">
+        <h2>1-Day Raleigh Trip Planner</h2>
+        <p class="section-intro">Choose your travel style to get an instant 1-day plan:</p>
+
+        <div class="planner-controls">
+          <label for="trip-type">Who is visiting?</label>
+          <select id="trip-type">
+            <option value="family">Family with Kids</option>
+            <option value="arts">Art &amp; Park Lover</option>
+            <option value="foodie">Food &amp; Downtown Explorer</option>
+          </select>
+          <button class="btn-primary" onclick="makeTripPlan()">Show My Plan</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <div class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm card-hover-effect flex flex-col">
-            <div class="h-44 overflow-hidden bg-stone-100">
-              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Morgan Street Food Hall" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-[11px] uppercase font-bold tracking-wider text-[#B96D24]">Warehouse District</span>
-                <h4 class="heading-font font-bold text-lg text-stone-900 mt-0.5">Morgan Street Food Hall</h4>
-                <p class="text-xs text-stone-500 mt-0.5">493 W Morgan St, Raleigh</p>
-                <p class="text-xs text-stone-600 mt-2 leading-relaxed">
-                  22,000 sq ft dining hall with local chef stalls for tacos, burgers, ramen, and rolled ice cream.
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-stone-100">
-                <a href="https://morganfoodhall.com/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#132A3E] hover:underline">
-                  Visit Website &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm card-hover-effect flex flex-col">
-            <div class="h-44 overflow-hidden bg-stone-100">
-              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Transfer Co. Food Hall" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-[11px] uppercase font-bold tracking-wider text-[#B96D24]">Historic Downtown</span>
-                <h4 class="heading-font font-bold text-lg text-stone-900 mt-0.5">Transfer Co. Food Hall</h4>
-                <p class="text-xs text-stone-500 mt-0.5">500 E Davie St, Raleigh</p>
-                <p class="text-xs text-stone-600 mt-2 leading-relaxed">
-                  Restored historic garage serving local empanadas, fresh coast oysters, craft bagels, and artisan sodas.
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-stone-100">
-                <a href="https://www.transfercofoodhall.com/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#132A3E] hover:underline">
-                  Visit Website &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm card-hover-effect flex flex-col">
-            <div class="h-44 overflow-hidden bg-stone-100">
-              <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80" alt="The Pit Authentic Barbecue" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-[11px] uppercase font-bold tracking-wider text-[#B96D24]">Classic NC BBQ</span>
-                <h4 class="heading-font font-bold text-lg text-stone-900 mt-0.5">The Pit Authentic Barbecue</h4>
-                <p class="text-xs text-stone-500 mt-0.5">328 W Davie St, Raleigh</p>
-                <p class="text-xs text-stone-600 mt-2 leading-relaxed">
-                  Classic Warehouse District staple famous for pit-cooked whole-hog pulled pork, brisket, and hushpuppies.
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-stone-100">
-                <a href="https://www.thepit-raleigh.com/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#132A3E] hover:underline">
-                  Visit Website &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm card-hover-effect flex flex-col">
-            <div class="h-44 overflow-hidden bg-stone-100">
-              <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80" alt="Beasley's Chicken + Honey" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-[11px] uppercase font-bold tracking-wider text-[#B96D24]">Downtown Classic</span>
-                <h4 class="heading-font font-bold text-lg text-stone-900 mt-0.5">Beasley&rsquo;s Chicken + Honey</h4>
-                <p class="text-xs text-stone-500 mt-0.5">237 S Wilmington St, Raleigh</p>
-                <p class="text-xs text-stone-600 mt-2 leading-relaxed">
-                  Known for crispy fried chicken drizzled with raw honey, buttermilk biscuits, and mac and cheese.
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-stone-100">
-                <a href="https://www.cbs17.com/news/local-news/wake-county-news/beasleys-chicken-and-honey-to-close-after-14-years-in-downtown-raleigh/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#132A3E] hover:underline">
-                  View Details &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm card-hover-effect flex flex-col">
-            <div class="h-44 overflow-hidden bg-stone-100">
-              <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=800&q=80" alt="Two Roosters Ice Cream" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-[11px] uppercase font-bold tracking-wider text-[#B96D24]">Handcrafted Ice Cream</span>
-                <h4 class="heading-font font-bold text-lg text-stone-900 mt-0.5">Two Roosters Ice Cream</h4>
-                <p class="text-xs text-stone-500 mt-0.5">Person St / Lake Boone / Crabtree</p>
-                <p class="text-xs text-stone-600 mt-2 leading-relaxed">
-                  Founded by an NC State graduate, churned with local North Carolina milk and creative monthly flavors.
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-stone-100">
-                <a href="https://www.tworoosters.com/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#132A3E] hover:underline">
-                  Visit Website &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm card-hover-effect flex flex-col">
-            <div class="h-44 overflow-hidden bg-stone-100">
-              <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" alt="Black & White Coffee Roasters" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-[11px] uppercase font-bold tracking-wider text-[#B96D24]">Warehouse District</span>
-                <h4 class="heading-font font-bold text-lg text-stone-900 mt-0.5">Black &amp; White Coffee Roasters</h4>
-                <p class="text-xs text-stone-500 mt-0.5">327 W Davie St (Inside Videri Chocolate)</p>
-                <p class="text-xs text-stone-600 mt-2 leading-relaxed">
-                  Specialty coffee roastery tucked inside an artisan chocolate factory with free self-guided chocolate tours.
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-stone-100">
-                <a href="https://www.blackwhiteroasters.com/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#132A3E] hover:underline">
-                  Visit Website &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-
+        <div id="trip-result" class="highlight-box">
+          <p>Select a travel style above and click <strong>Show My Plan</strong>!</p>
         </div>
-
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- 6. WHERE TO STAY (HOTELS & NEIGHBORHOODS)  -->
-    <!-- ========================================== -->
-    <section id="hotelsSection" class="py-16 bg-white border-b border-stone-200 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="max-w-3xl mb-8">
-          <p class="text-xs font-bold uppercase tracking-widest text-[#234E3C]">Accommodations</p>
-          <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[#132A3E] mt-1">
-            Where to Stay in Raleigh
-          </h2>
-          <p class="text-sm sm:text-base text-stone-600 mt-2">
-            Browse boutique downtown hotels, LGBTQ+ friendly stays, pet-friendly resorts, RDU airport hotels, and historic Airbnb neighborhoods.
-          </p>
-        </div>
-
-        <!-- Category Filters for Hotels -->
-        <div class="flex flex-wrap items-center gap-2 mb-8 border-b border-stone-200 pb-4">
-          <button class="hotel-filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-[#132A3E] text-white transition" data-category="all">
-            All Accommodations
-          </button>
-          <button class="hotel-filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-category="boutique">
-            Boutique &amp; Downtown
-          </button>
-          <button class="hotel-filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-category="lgbtq">
-            LGBTQ+ Friendly
-          </button>
-          <button class="hotel-filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-category="pet">
-            Pet-Friendly
-          </button>
-          <button class="hotel-filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-category="airport">
-            Near RDU Airport
-          </button>
-          <button class="hotel-filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition" data-category="neighborhoods">
-            Airbnb Neighborhoods
-          </button>
-        </div>
-
-        <!-- Hotels & Neighborhoods Grid -->
-        <div id="hotelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated by app.js -->
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- 7. INTERACTIVE RALEIGH MAP                 -->
-    <!-- ========================================== -->
-    <section id="mapSection" class="py-16 bg-[#FAF8F5] border-b border-stone-200 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-[#B96D24]">Map &amp; Locations</p>
-            <h2 class="heading-font text-2xl sm:text-3xl font-bold text-[#132A3E] mt-1">
-              Explore Raleigh on the Map
-            </h2>
-            <p class="text-xs sm:text-sm text-stone-600 mt-1">
-              Click any pin on the map to view attraction details, street addresses, and official links.
-            </p>
-          </div>
-
-          <button id="resetMapBtn" class="px-3.5 py-2 text-xs font-semibold bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded-lg transition">
-            Center Downtown
-          </button>
-        </div>
-
-        <!-- Map Container -->
-        <div class="rounded-xl overflow-hidden border border-stone-300 shadow-sm bg-stone-200">
-          <div id="raleighMap" style="height: 480px; min-height: 480px; width: 100%;"></div>
-        </div>
-
-        <!-- Clean Color-Coded Legend -->
-        <div class="mt-4 flex flex-wrap items-center gap-5 text-xs text-stone-700 bg-white px-4 py-3 rounded-lg border border-stone-200">
-          <span class="font-bold text-stone-900">Map Pin Key:</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-[#132A3E] text-white text-[10px] font-bold inline-flex items-center justify-center">M</span> Free Museums</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-[#234E3C] text-white text-[10px] font-bold inline-flex items-center justify-center">A</span> Arts &amp; Culture</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-[#7C2D12] text-white text-[10px] font-bold inline-flex items-center justify-center">C</span> Concerts</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-[#991B1B] text-white text-[10px] font-bold inline-flex items-center justify-center">S</span> Sports Arenas</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-[#B96D24] text-white text-[10px] font-bold inline-flex items-center justify-center">E</span> Annual Events</span>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- 8. 1-DAY CUSTOM TRIP PLANNER               -->
-    <!-- ========================================== -->
-    <section id="plannerSection" class="py-16 bg-white border-b border-stone-200 scroll-mt-20">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="bg-[#FAF8F5] p-6 sm:p-10 rounded-xl border border-stone-200">
-          <div class="max-w-2xl mb-8">
-            <p class="text-xs font-bold uppercase tracking-widest text-[#234E3C]">1-Day Trip Planner</p>
-            <h2 class="heading-font text-2xl sm:text-3xl font-bold text-[#132A3E] mt-1">
-              Build Your Custom Raleigh Day Trip
-            </h2>
-            <p class="text-xs sm:text-sm text-stone-600 mt-1">
-              Choose your travel style, available time, and accessibility preferences to generate a personalized schedule.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white p-5 rounded-lg border border-stone-200">
-            <div>
-              <label for="tripTravelerSelect" class="block text-xs font-bold text-stone-700 mb-1.5">Who is visiting?</label>
-              <select id="tripTravelerSelect" class="w-full px-3 py-2 text-xs bg-[#FAF8F5] border border-stone-300 rounded-lg focus:ring-2 focus:ring-[#132A3E] focus:outline-none">
-                <option value="family">Family with Kids (Museums &amp; Parks)</option>
-                <option value="arts">Arts &amp; Culture Explorers (NCMA &amp; Galleries)</option>
-                <option value="food">Foodies &amp; History Buffs (Barbecue &amp; Coffee)</option>
-                <option value="sports">Sports &amp; Outdoors (Umstead &amp; Canes Hockey)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="tripDurationSelect" class="block text-xs font-bold text-stone-700 mb-1.5">How much time do you have?</label>
-              <select id="tripDurationSelect" class="w-full px-3 py-2 text-xs bg-[#FAF8F5] border border-stone-300 rounded-lg focus:ring-2 focus:ring-[#132A3E] focus:outline-none">
-                <option value="Full Day (8 Hours)">Full Day (8 Hours)</option>
-                <option value="Half Day (4-5 Hours)">Half Day (4 - 5 Hours)</option>
-                <option value="Quick Visit (2-3 Hours)">Quick Visit (2 - 3 Hours)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="tripAccessibilitySelect" class="block text-xs font-bold text-stone-700 mb-1.5">Accessibility Needs</label>
-              <select id="tripAccessibilitySelect" class="w-full px-3 py-2 text-xs bg-[#FAF8F5] border border-stone-300 rounded-lg focus:ring-2 focus:ring-[#132A3E] focus:outline-none">
-                <option value="standard">Standard Access</option>
-                <option value="mobility">Wheelchair / Mobility Accessible (Step-Free &amp; Paved)</option>
-                <option value="sensory">Sensory-Friendly (Quiet Spaces &amp; Lower Crowds)</option>
-                <option value="vision_hearing">Vision &amp; Hearing Support (Audio Guides &amp; Tactile)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="mt-6">
-            <button id="generateItineraryBtn" class="px-6 py-3 bg-[#132A3E] text-white text-xs sm:text-sm font-semibold rounded-lg hover:bg-[#1E3F5C] transition">
-              Generate Custom Itinerary
-            </button>
-          </div>
-
-          <!-- Generated Itinerary Area -->
-          <div id="itineraryResult" class="hidden">
-            <!-- Populated by app.js -->
-          </div>
-
-        </div>
-
       </div>
     </section>
   </main>
 
-  <!-- ========================================== -->
-  <!-- 9. SIMPLE FOOTER                           -->
-  <!-- ========================================== -->
-  <footer class="bg-[#132A3E] text-stone-300 text-xs py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>
-        <div class="heading-font font-bold text-base text-white">Gotta Go To Raleigh</div>
-        <p class="text-stone-400 mt-0.5">
-          Community &amp; visitor guide to the City of Oaks, North Carolina.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-4 text-xs text-stone-300">
-        <a href="#aboutSection" class="hover:text-white hover:underline">About Raleigh</a>
-        <a href="#attractionsSection" class="hover:text-white hover:underline">Attractions</a>
-        <a href="#seasonalSection" class="hover:text-white hover:underline">Seasonal Events</a>
-        <a href="#diningSection" class="hover:text-white hover:underline">Dining</a>
-        <a href="#hotelsSection" class="hover:text-white hover:underline">Where to Stay</a>
-        <a href="#mapSection" class="hover:text-white hover:underline">Map</a>
-      </div>
+  <!-- 8. RESEARCH CITATIONS & FOOTER -->
+  <footer id="sources" class="site-footer">
+    <div class="container">
+      <h3>Research Sources &amp; Citations</h3>
+      <p>
+        Information verified using official community guides:
+        VisitRaleigh.com (Greater Raleigh Convention &amp; Visitors Bureau),
+        RaleighNC.gov Parks &amp; Greenways, NC Museum of Natural Sciences,
+        and NC Museum of Art.
+      </p>
+      <p class="copyright">
+        Built with simple HTML, CSS, and JavaScript &bull; FBLA Middle School Exploring Website Design
+      </p>
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <script src="data/raleigh.js"></script>
-  <script src="app.js"></script>
+  <!-- Link to our simple JavaScript file at the bottom so the page loads first -->
+  <script src="script.js"></script>
 </body>
 </html>
