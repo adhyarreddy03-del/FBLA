@@ -111,13 +111,42 @@ nav a:hover {
 }
 
 /* 2. Hero Welcome Section */
-.hero {
+/*.hero {
   background-color: var(--navy);
- background-image: url("https://unsplash.com/photos/a-view-of-a-city-from-a-train-track-qa5ouCk-Xoo");
+ background-image: url("https://images.unsplash.com/photo-1684170382677-1c7d04a5effa");
   background-size: cover;
   background-position: center;
+ background-repeat: no-repeat;
   color: var(--white);
   padding: 100px 0;
+}*/
+
+/* Whole-page background */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(rgba(10, 25, 47, 0.55), rgba(10, 25, 47, 0.55)),
+    url("raleigh.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* 2. Hero Welcome Section */
+.hero {
+  background: transparent;
+  color: var(--white);
+  padding: 100px 0;
+}
+.section:not(.alt-bg) h2 {
+  color: var(--white);
+}
+
+.section:not(.alt-bg) .section-intro {
+  color: #e5e7eb;
 }
 
 .eyebrow {
@@ -186,6 +215,7 @@ h2 {
   color: var(--muted);
   margin-bottom: 24px;
 }
+
 
 .grid-3 {
   display: grid;
